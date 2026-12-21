@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammad-ali-hussaini.github.io/mah-website/sitemap.xml
