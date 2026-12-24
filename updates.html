@@ -157,9 +157,36 @@
         const date = document.createElement("time");
         date.className = "post-date";
         date.dateTime = post.created_at || "";
-        date.textContent = post.created_at
-          ? new Date(post.created_at).toLocaleDateString("fa-IR", {year:"numeric",month:"long",day:"numeric"})
-          : "";
+        function formatAfghanDate(dateString) {
+  if (!dateString) return "";
+
+  const date = new Date(dateString);
+
+  const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    timeZone: "Asia/Kabul"
+  }).formatToParts(date);
+
+  const get = type => Number(
+    parts.find(part => part.type === type).value
+  );
+
+  const months = [
+    "حمل", "ثور", "جوزا", "سرطان",
+    "اسد", "سنبله", "میزان", "عقرب",
+    "قوس", "جدی", "دلو", "حوت"
+  ];
+
+  const day = get("day");
+  const month = get("month");
+  const year = get("year");
+
+  return `${day} ${months[month - 1]} ${year}`;
+}
+
+date.textContent = formatAfghanDate(post.created_at);
 
         const body = document.createElement("p");
         body.className = "post-text";
@@ -215,6 +242,7 @@
       allPosts = data || [];
       renderPosts(allPosts);
     })();
+  
   </script>
 </body>
 </html>
